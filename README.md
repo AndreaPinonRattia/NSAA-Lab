@@ -16,25 +16,20 @@ This assignment focuses on utilizing John the Ripper (JtR) to crack Raw-MD5 pass
 
 ## Part 2: Secure Server Authentication & Authorization
 
-### Lab 2: Session Management and Key Derivation
-This exercise enhances the baseline security of a Node.js Express server. The work involves implementing secure session termination and protecting stored credentials. Key implementations include:
+### Lab 2: Session Management and Local JWT Strategy
+This exercise enhances the baseline security of a Node.js Express server by addressing session management and key derivation. Key implementations include:
 * Creating a `/logout` endpoint that securely terminates user sessions by executing the `res.clearCookie()` method to delete HTTP-only JSON Web Token (JWT) cookies.
-* Replacing the storage of plain-text passwords with a strong key derivation function by integrating the `scrypt-mcf` package.
-* Generating Modular Crypt Format (MCF) hashes using scrypt and asynchronously verifying user credentials against a local JSON database during the login process.
+* Replacing the storage of plain-text passwords with a strong key derivation function by integrating the `scrypt-mcf` package to generate and verify Modular Crypt Format (MCF) hashes.
+* Securing intranet routes by transitioning to the Passport.js framework and implementing the `passport-jwt` strategy.
+* Creating a custom cookie extractor function to securely retrieve tokens during the authorization flow.
 
-### Lab 3: Identity Providers and Passport.js Integration
-This report covers the refactoring of custom authorization middleware by transitioning to the industry-standard Passport.js framework. The assignment explores standard JWT strategies and third-party OpenID Connect (OIDC) integrations. Key activities include:
-* Securing intranet routes using the `passport-jwt` strategy, which includes the creation of a custom cookie extractor function to retrieve tokens.
-* Implementing an OIDC authentication flow using the `openid-client` library alongside Express session management.
+### Lab 3: Identity Providers and RADIUS Integration
+This laboratory expands the server's authentication capabilities by integrating external identity providers and a network-level authentication infrastructure. The assignment involves:
+* Implementing an OpenID Connect (OIDC) authentication flow using the `openid-client` library alongside Express session management.
 * Registering an OAuth 2.0 Web Application in the Google Cloud Console to allow users to authenticate seamlessly via Google identity services.
 * Intercepting Google's callback to validate authorization codes and subsequently issuing local JWTs for unified intranet access.
-
-### Lab 4: RADIUS Server Authentication
-This laboratory focuses on securely bridging a web application with a network-level authentication infrastructure. The assignment involves:
-* Creating a custom `local-radius` Passport strategy using the `node-radius-client` package to intercept web login forms.
-* Routing login credentials to a dedicated FreeRADIUS server, which was previously configured with a Certification Authority (CA) and EAP types.
+* Creating a custom `local-radius` Passport strategy using the `node-radius-client` package to securely route login credentials to a dedicated FreeRADIUS server.
 * Resolving VirtualBox NAT routing blockages by configuring a Bridged Adapter, ensuring seamless communication between the Node.js application and the RADIUS virtual machine.
-* Validating the authentication flow by translating RADIUS Access-Accept packets into secure local JWT generation.
 
 ---
 
